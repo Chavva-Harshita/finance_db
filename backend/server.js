@@ -1,20 +1,21 @@
 require("dotenv").config();
 const express = require("express");
-const axios = require("axios");
 const cors = require("cors");
 
+const newsRoutes = require("./routes/news");
+const stockRoutes = require("./routes/stocks");
+
 const app = express();
+
 app.use(cors());
+app.use(express.json());
 
-app.get("/api/news", async (req, res) => {
-  try {
-    const response = await axios.get(
-      `https://newsapi.org/v2/top-headlines?category=business&apiKey=${process.env.NEWS_API_KEY}`
-    );
-    res.json(response.data);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch news" });
-  }
+// Routes
+app.use("/api/news", newsRoutes);
+app.use("/api/stocks", stockRoutes);
+
+const PORT = 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
-
-app.listen(5000, () => console.log("Server running on port 5000"));
